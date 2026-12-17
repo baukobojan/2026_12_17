@@ -25,4 +25,6 @@ export class EmployeeService {
     delete(id: number) {
         return this.http.delete(`${this.url}/${id}`)
     }
+
+   
 }

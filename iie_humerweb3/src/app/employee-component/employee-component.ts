@@ -87,4 +87,45 @@ export class EmployeeComponent {
   hiddeModal() {
     this.isModalVisible = false
   }
+   editEmployee(employee: any) {
+        console.log('Employee updated:', employee);
+    }
+    updateEmployee(employee: any) {
+        return this.employeeService.update(employee)
+    }
+    deleteEmployee(id: number) {
+      Swal.fire({
+        title: 'Biztosan törlöd a dolgozót?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Igen, törlés',
+        cancelButtonText: 'Mégse',
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.employeeService.delete(id).subscribe({
+            next: (res: any) => {
+              if (res.success) {
+                Swal.fire({
+                  title: 'A dolgozó törlése sikerült',
+                  icon: 'success',
+                })
+                this.getEmployees()
+              } else {
+                Swal.fire({
+                  title: 'A dolgozó törlése sikertelen',
+                  icon: 'error',
+                })
+              }
+            },
+            error: (err) => {
+              console.error(err)
+              Swal.fire({
+                title: 'A dolgozó törlése sikertelen',
+                icon: 'error',
+              })
+            },
+          })
+        }
+      })
+    }
 }

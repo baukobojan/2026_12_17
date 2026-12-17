@@ -32,8 +32,14 @@
             <td>{{employee.city}}</td>
             <td>{{employee.salary}}</td>
             <td>{{employee.positionId}}</td>
+            <td>
+                <button class="btn btn-danger" (click)="deleteEmployee(employee.id)"><i class="bi bi-trash"></i> Törlés</button>
+            </td>
+            <td>
+                <button class="btn btn-warning"><i class="bi bi-pencil"></i> Módosítás</button>
+            </td>
         </tr>
-        }
+    }
     </tbody>
 </table>
 
