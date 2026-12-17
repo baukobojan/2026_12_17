@@ -1,0 +1,99 @@
+<!--
+/*
+* File: employee-component.html
+* Author: Erős István
+* Copyright: 2026, Erős István
+* Group: Szoft II-E
+* Date: 2026-12-10
+* Github: https://github.com/erosistvan/
+* Licenc: MIT
+*/
+-->
+
+<h2>Dolgozók</h2>
+
+<button (click)="showModal()" class="btn btn-primary">Hozzáadás</button>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Név</th>
+            <th>Település</th>
+            <th>Fizetés (LTC)</th>
+            <th>Beosztás</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(employee of employeeList(); track employee.id) {
+        <tr>
+            <td>{{employee.id}}</td>
+            <td>{{employee.name}}</td>
+            <td>{{employee.city}}</td>
+            <td>{{employee.salary}}</td>
+            <td>{{employee.positionId}}</td>
+        </tr>
+        }
+    </tbody>
+</table>
+
+
+
+@if(isModalVisible) {
+<div class="modal dialog" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Hozzáadás</h5>
+                <button type="button" class="btn-close" 
+                data-bs-dismiss="modal" aria-label="Close"
+                (click)="hiddeModal()"></button>
+            </div>
+            <div class="modal-body">
+                
+
+                <form [formGroup]="employeeForm" (ngSubmit)="save()"
+                id="employeeForm">
+                    <div>
+                        <label for="name" class="form-label">Név</label>
+                        <input type="text" formControlName="name"
+                        class="form-control" id="name">
+                    </div>
+                    <div>
+                        <label for="city" class="form-label">Település</label>
+                        <input type="text" formControlName="city"
+                        class="form-control" id="city">
+                    </div>
+                    <div>
+                        <label for="salary" class="form-label">Fizetés</label>
+                        <input type="text" formControlName="salary"
+                        class="form-control" id="salary">
+                    </div>
+                    <div>
+                        <label for="positionId" class="form-label">Beosztás</label>
+                        <select formControlName="positionId" id="positionId"
+                        class="form-select">
+                            <option value="1">Fejlesztő</option>
+                            <option value="2">Tesztelő</option>
+                            <option value="3">Takarító</option>
+                        </select>
+                    </div>
+                    
+                </form>
+
+
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" 
+                data-bs-dismiss="modal"
+                (click)="hiddeModal()">Bezárás</button>
+
+                <button type="submit" class="btn btn-primary"
+                form="employeeForm">Mentés</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-backdrop fade show"></div>
+}
